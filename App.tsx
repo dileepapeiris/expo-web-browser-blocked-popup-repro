@@ -23,6 +23,16 @@ export default function App() {
     setTimeout(() => open('Delayed'), 2000);
   }
 
+  async function openInAppBrowser() {
+    const realOpen = window.open;
+    window.open = () => null;
+    try {
+      await open('In-app browser');
+    } finally {
+      window.open = realOpen;
+    }
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>expo-web-browser: openBrowserAsync and blocked popups</Text>
@@ -31,6 +41,9 @@ export default function App() {
       </Pressable>
       <Pressable testID="open-later" style={styles.button} onPress={openLater}>
         <Text style={styles.buttonText}>2. Open after 2 s (popup blocker)</Text>
+      </Pressable>
+      <Pressable testID="open-iab" style={styles.button} onPress={openInAppBrowser}>
+        <Text style={styles.buttonText}>3. Open where window.open returns null (in-app browser)</Text>
       </Pressable>
       <ScrollView style={styles.log} testID="log">
         {log.map((line, index) => (
