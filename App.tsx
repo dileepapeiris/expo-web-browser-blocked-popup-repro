@@ -19,8 +19,8 @@ export default function App() {
   }
 
   function openLater() {
-    add('Delayed: waiting 2 s, then calling outside a user gesture');
-    setTimeout(() => open('Delayed'), 2000);
+    add('Delayed: waiting 6 s so the user activation from the click has expired');
+    setTimeout(() => open('Delayed'), 6000);
   }
 
   async function openInAppBrowser() {
@@ -40,7 +40,7 @@ export default function App() {
         <Text style={styles.buttonText}>1. Open now (user gesture)</Text>
       </Pressable>
       <Pressable testID="open-later" style={styles.button} onPress={openLater}>
-        <Text style={styles.buttonText}>2. Open after 2 s (popup blocker)</Text>
+        <Text style={styles.buttonText}>2. Open after 6 s (popup blocker)</Text>
       </Pressable>
       <Pressable testID="open-iab" style={styles.button} onPress={openInAppBrowser}>
         <Text style={styles.buttonText}>3. Open where window.open returns null (in-app browser)</Text>
