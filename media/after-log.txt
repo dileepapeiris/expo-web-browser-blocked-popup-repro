@@ -1,0 +1,14 @@
+2026-12-01T14:28:57.794Z click 1. open now
+2026-12-01T14:28:59.300Z popup opened: https://expo.dev/
+2026-12-01T14:28:59.859Z click 2. open after 2 s
+2026-12-01T14:29:02.792Z popup opened: https://expo.dev/
+2026-12-01T14:29:03.881Z click 3. in-app browser
+
+--- app log ---
+Tap: calling openBrowserAsync
+Tap: resolved {"type":"opened"}
+Delayed: waiting 2 s, then calling outside a user gesture
+Delayed: calling openBrowserAsync
+Delayed: resolved {"type":"opened"}
+In-app browser: calling openBrowserAsync
+In-app browser: threw ERR_WEB_BROWSER_BLOCKED Popup window was blocked by the browser or failed to open. This commonly occurs in in-app browsers or when not triggered by a user gesture.
