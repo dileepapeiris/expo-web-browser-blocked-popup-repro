@@ -1,20 +1,19 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function App() {
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  container: { flex: 1, padding: 24, gap: 12, backgroundColor: '#fff' },
+  title: { fontSize: 20, fontWeight: '600', marginBottom: 8 },
+  button: { backgroundColor: '#1d4ed8', padding: 14, borderRadius: 8 },
+  buttonText: { color: '#fff', fontSize: 16 },
+  log: { flex: 1, marginTop: 12, padding: 12, backgroundColor: '#f3f4f6', borderRadius: 8 },
+  line: { fontFamily: 'monospace', fontSize: 14, marginBottom: 6 },
 });
