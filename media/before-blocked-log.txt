@@ -1,0 +1,12 @@
+2026-12-01T14:28:21.184Z click 1. open now
+2026-12-01T14:28:23.258Z click 2. open after 2 s
+2026-12-01T14:28:27.273Z click 3. in-app browser
+
+--- app log ---
+Tap: calling openBrowserAsync
+Tap: resolved {"type":"opened"}
+Delayed: waiting 2 s, then calling outside a user gesture
+Delayed: calling openBrowserAsync
+Delayed: resolved {"type":"opened"}
+In-app browser: calling openBrowserAsync
+In-app browser: resolved {"type":"opened"}
