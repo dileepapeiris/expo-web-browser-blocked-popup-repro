@@ -53,3 +53,17 @@ Each line in the log shows what the promise did.
 | 2. Delayed, blocked run | no | `{ type: 'opened' }` (wrong) | throws `ERR_WEB_BROWSER_BLOCKED` |
 | 3. In-app browser, both runs | no | `{ type: 'opened' }` (wrong) | throws `ERR_WEB_BROWSER_BLOCKED` |
 
+## Media
+
+| File | What it is |
+| --- | --- |
+| [before.mp4](media/before.mp4), [before.png](media/before.png), [before-log.txt](media/before-log.txt) | Normal run, unfixed package |
+| [before-blocked.mp4](media/before-blocked.mp4), [before-blocked.png](media/before-blocked.png), [before-blocked-log.txt](media/before-blocked-log.txt) | Blocked run, unfixed package |
+| [after.mp4](media/after.mp4), [after.png](media/after.png), [after-log.txt](media/after-log.txt) | Normal run, fixed package |
+| [after-blocked.mp4](media/after-blocked.mp4), [after-blocked.png](media/after-blocked.png), [after-blocked-log.txt](media/after-blocked-log.txt) | Blocked run, fixed package |
+| [before-after-blocked.png](media/before-after-blocked.png), [before-after-blocked.gif](media/before-after-blocked.gif) | Blocked run side by side |
+
+The `-log.txt` files list the clicks, every popup Chromium actually opened, and the app log.
+
+![before and after, blocked run](media/before-after-blocked.png)
+
