@@ -31,3 +31,13 @@ node record.mjs http://localhost:8083/ ../media before          # popup blocker 
 BLOCK_ALL=1 node record.mjs http://localhost:8083/ ../media before-blocked   # every popup blocked (--block-new-web-contents)
 ```
 
+## What the screen shows
+
+Three buttons and a log:
+
+1. **Open now (user gesture)** calls `openBrowserAsync` from the press.
+2. **Open after 2 s (popup blocker)** calls it from a `setTimeout`, outside the user gesture.
+3. **Open where window.open returns null (in-app browser)** replaces `window.open` with a function that returns `null`, like Instagram's or Facebook's in-app browser does, then calls `openBrowserAsync`.
+
+Each line in the log shows what the promise did.
+
