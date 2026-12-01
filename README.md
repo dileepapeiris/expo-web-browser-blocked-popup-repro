@@ -67,3 +67,14 @@ The `-log.txt` files list the clicks, every popup Chromium actually opened, and 
 
 ![before and after, blocked run](media/before-after-blocked.png)
 
+## Cause
+
+`packages/expo-web-browser/src/ExpoWebBrowser.web.ts`, `openBrowserAsync`:
+
+```ts
+window.open(url, windowName, features);
+return { type: WebBrowserResultType.OPENED };
+```
+
+The handle returned by `window.open()` is never checked. `openAuthSessionAsync` in the same file checks it and throws `ERR_WEB_BROWSER_BLOCKED`.
+
