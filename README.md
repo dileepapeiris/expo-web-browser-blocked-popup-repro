@@ -41,3 +41,15 @@ Three buttons and a log:
 
 Each line in the log shows what the promise did.
 
+## Results
+
+"Blocked" runs use Chromium's `--block-new-web-contents` flag, so no popup can open at all. Headless Chromium did not block the delayed call in the normal run, so button 2 only shows the bug in the blocked run.
+
+| Button | Popup opened? | Before (expo-web-browser 58.1.0) | After (fix applied to `build/ExpoWebBrowser.web.js`) |
+| --- | --- | --- | --- |
+| 1. Open now, normal run | yes | `{ type: 'opened' }` | `{ type: 'opened' }` |
+| 1. Open now, blocked run | no | `{ type: 'opened' }` (wrong) | throws `ERR_WEB_BROWSER_BLOCKED` |
+| 2. Delayed, normal run | yes (not blocked by headless Chromium) | `{ type: 'opened' }` | `{ type: 'opened' }` |
+| 2. Delayed, blocked run | no | `{ type: 'opened' }` (wrong) | throws `ERR_WEB_BROWSER_BLOCKED` |
+| 3. In-app browser, both runs | no | `{ type: 'opened' }` (wrong) | throws `ERR_WEB_BROWSER_BLOCKED` |
+
