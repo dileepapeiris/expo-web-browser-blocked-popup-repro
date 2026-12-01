@@ -16,3 +16,18 @@ Fix PR: expo/expo#<PR_NUMBER> (replaces #41179).
 | macOS | 27.2 |
 | Recorded | 12/01/26 |
 
+## Run
+
+```sh
+npm install
+npx expo start --web --port 8083
+```
+
+Open http://localhost:8083 and press the three buttons. To record the same thing headless:
+
+```sh
+cd tools && npm init -y && npm i playwright && npx playwright install chromium
+node record.mjs http://localhost:8083/ ../media before          # popup blocker as in a normal browser
+BLOCK_ALL=1 node record.mjs http://localhost:8083/ ../media before-blocked   # every popup blocked (--block-new-web-contents)
+```
+
