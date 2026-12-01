@@ -1,5 +1,8 @@
+import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+const URL = 'https://expo.dev';
 
 export default function App() {
 
