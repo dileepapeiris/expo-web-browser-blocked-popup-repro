@@ -24,6 +24,13 @@ export default function App() {
       <Pressable testID="open-now" style={styles.button} onPress={() => open('Tap')}>
         <Text style={styles.buttonText}>1. Open now (user gesture)</Text>
       </Pressable>
+      <ScrollView style={styles.log} testID="log">
+        {log.map((line, index) => (
+          <Text key={index} style={styles.line}>
+            {line}
+          </Text>
+        ))}
+      </ScrollView>
     </View>
   );
 }
