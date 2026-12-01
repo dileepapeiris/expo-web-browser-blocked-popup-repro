@@ -21,6 +21,9 @@ export default function App() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>expo-web-browser: openBrowserAsync and blocked popups</Text>
+      <Pressable testID="open-now" style={styles.button} onPress={() => open('Tap')}>
+        <Text style={styles.buttonText}>1. Open now (user gesture)</Text>
+      </Pressable>
     </View>
   );
 }
