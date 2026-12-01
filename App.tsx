@@ -8,6 +8,16 @@ export default function App() {
   const [log, setLog] = useState<string[]>([]);
   const add = (line: string) => setLog(lines => [...lines, line]);
 
+  async function open(label: string) {
+    add(`${label}: calling openBrowserAsync`);
+    try {
+      const result = await WebBrowser.openBrowserAsync(URL);
+      add(`${label}: resolved ${JSON.stringify(result)}`);
+    } catch (error: any) {
+      add(`${label}: threw ${error.code ?? ''} ${error.message}`);
+    }
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>expo-web-browser: openBrowserAsync and blocked popups</Text>
