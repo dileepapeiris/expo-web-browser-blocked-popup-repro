@@ -8,6 +8,7 @@ export default function App() {
 
   return (
     <View style={styles.container}>
+      <Text style={styles.title}>expo-web-browser: openBrowserAsync and blocked popups</Text>
     </View>
   );
 }
