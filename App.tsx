@@ -18,11 +18,19 @@ export default function App() {
     }
   }
 
+  function openLater() {
+    add('Delayed: waiting 2 s, then calling outside a user gesture');
+    setTimeout(() => open('Delayed'), 2000);
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>expo-web-browser: openBrowserAsync and blocked popups</Text>
       <Pressable testID="open-now" style={styles.button} onPress={() => open('Tap')}>
         <Text style={styles.buttonText}>1. Open now (user gesture)</Text>
+      </Pressable>
+      <Pressable testID="open-later" style={styles.button} onPress={openLater}>
+        <Text style={styles.buttonText}>2. Open after 2 s (popup blocker)</Text>
       </Pressable>
       <ScrollView style={styles.log} testID="log">
         {log.map((line, index) => (
