@@ -82,3 +82,6 @@ The handle returned by `window.open()` is never checked. `openAuthSessionAsync` 
 
 Keep the handle, throw `ERR_WEB_BROWSER_BLOCKED` when it is `null` or already closed, and focus it otherwise. That is what the "after" recordings use.
 
+## Workaround
+
+Until the fix ships, call `window.open()` yourself on web and check its return value, or wrap `openBrowserAsync` and treat a result that arrives while `document.hasFocus()` is still true as blocked.
