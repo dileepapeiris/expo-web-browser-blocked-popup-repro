@@ -2,7 +2,7 @@
 
 Reproduction for [expo/expo#40123](https://github.com/expo/expo/issues/40123) (web). On web, `WebBrowser.openBrowserAsync()` calls `window.open()` and returns `{ type: 'opened' }` without looking at the result. When the browser blocks the popup, or an in-app browser returns `null` from `window.open()`, nothing opens but the app is told it worked. `openAuthSessionAsync()` already throws `ERR_WEB_BROWSER_BLOCKED` in the same situation.
 
-Fix PR: expo/expo#<PR_NUMBER> (replaces #41179).
+Fix PR: expo/expo#pull request create failed: GraphQL: Something went wrong while executing your query on 2026-12-01T14:32:46Z. Please include `CC49:E81B0:273A0D:3DE4BB:6B0EDA8C` when reporting this issue. (replaces #41179).
 
 ## Versions
 
