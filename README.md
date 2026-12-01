@@ -2,7 +2,7 @@
 
 Reproduction for [expo/expo#40123](https://github.com/expo/expo/issues/40123) (web). On web, `WebBrowser.openBrowserAsync()` calls `window.open()` and returns `{ type: 'opened' }` without looking at the result. When the browser blocks the popup, or an in-app browser returns `null` from `window.open()`, nothing opens but the app is told it worked. `openAuthSessionAsync()` already throws `ERR_WEB_BROWSER_BLOCKED` in the same situation.
 
-Fix PR: expo/expo#pull request create failed: GraphQL: Something went wrong while executing your query on 2026-12-01T14:32:46Z. Please include `CC49:E81B0:273A0D:3DE4BB:6B0EDA8C` when reporting this issue. (replaces #41179).
+Fix PR: expo/expo#54665 (replaces #41179).
 
 ## Versions
 
@@ -64,6 +64,28 @@ Each line in the log shows what the promise did.
 | [before-after-blocked.png](media/before-after-blocked.png), [before-after-blocked.gif](media/before-after-blocked.gif) | Blocked run side by side |
 
 The `-log.txt` files list the clicks, every popup Chromium actually opened, and the app log.
+
+### Blocked run, before the fix
+
+Nothing opens, but every call resolves `{ type: 'opened' }`.
+
+![before, blocked run](media/before-blocked.gif)
+
+### Blocked run, after the fix
+
+Every call throws `ERR_WEB_BROWSER_BLOCKED`.
+
+![after, blocked run](media/after-blocked.gif)
+
+### Normal run, before and after the fix
+
+Buttons 1 and 2 open a real popup and resolve `opened` in both. Button 3 resolves `opened` before the fix and throws after it.
+
+![before, normal run](media/before.gif)
+
+![after, normal run](media/after.gif)
+
+### Side by side
 
 ![before and after, blocked run](media/before-after-blocked.png)
 
