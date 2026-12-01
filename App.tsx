@@ -5,6 +5,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 const URL = 'https://expo.dev';
 
 export default function App() {
+  const [log, setLog] = useState<string[]>([]);
+  const add = (line: string) => setLog(lines => [...lines, line]);
 
   return (
     <View style={styles.container}>
