@@ -1,0 +1,13 @@
+2026-12-01T14:43:54.060Z click 1. open now
+2026-12-01T14:43:55.333Z popup opened: https://expo.dev/
+2026-12-01T14:43:57.164Z click 2. open after 6 s
+2026-12-01T14:44:05.684Z click 3. in-app browser
+
+--- app log ---
+Tap: calling openBrowserAsync
+Tap: resolved {"type":"opened"}
+Delayed: waiting 6 s so the user activation from the click has expired
+Delayed: calling openBrowserAsync
+Delayed: resolved {"type":"opened"}
+In-app browser: calling openBrowserAsync
+In-app browser: resolved {"type":"opened"}
