@@ -78,3 +78,7 @@ return { type: WebBrowserResultType.OPENED };
 
 The handle returned by `window.open()` is never checked. `openAuthSessionAsync` in the same file checks it and throws `ERR_WEB_BROWSER_BLOCKED`.
 
+## Fix
+
+Keep the handle, throw `ERR_WEB_BROWSER_BLOCKED` when it is `null` or already closed, and focus it otherwise. That is what the "after" recordings use.
+
