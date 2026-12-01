@@ -22,5 +22,14 @@ context.on('page', (popup) => { note(`popup opened: ${popup.url()}`); popup.clos
 await page.goto(url, { timeout: 180000 });
 await page.getByTestId('open-now').waitFor({ timeout: 180000 });
 await page.waitForTimeout(1500);
+note('click 1. open now');
+await page.getByTestId('open-now').click();
+await page.waitForTimeout(2000);
+note('click 2. open after 2 s');
+await page.getByTestId('open-later').click();
+await page.waitForTimeout(4000);
+note('click 3. in-app browser');
+await page.getByTestId('open-iab').click();
+await page.waitForTimeout(2500);
 await context.close();
 await browser.close();
